@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+/* Custom styles for libraries that don't support Tailwind natively */
+
+/* React Calendar Customization */
+.custom-calendar .react-calendar {
+  border: none !important;
+  font-family: inherit !important;
+  width: 100% !important;
+}
+
+.custom-calendar .react-calendar__tile--active {
+  background: #4F46E5 !important;
+  color: white !important;
+  border-radius: 8px;
+}
+
+.custom-calendar .react-calendar__tile--now {
+  background: #EEF2FF !important;
+  color: #4F46E5 !important;
+  border-radius: 8px;
+}
+
+.custom-calendar .react-calendar__navigation button:enabled:hover,
+.custom-calendar .react-calendar__navigation button:enabled:focus {
+  background-color: #f8fafc !important;
+}
+
+/* Prose styles for AI results */
+.prose h1, .prose h2, .prose h3 {
+  color: #1e1b4b;
+  font-weight: 700;
+  margin-top: 1.5em;
+  margin-bottom: 0.5em;
+}
+
+.prose p {
+  margin-bottom: 1em;
+  line-height: 1.7;
+}
+
+.prose ul {
+  list-style-type: disc;
+  padding-left: 1.5em;
+  margin-bottom: 1em;
+}
+
+.prose li {
+  margin-bottom: 0.5em;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out;
+}
