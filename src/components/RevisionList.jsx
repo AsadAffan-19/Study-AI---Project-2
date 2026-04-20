@@ -4,11 +4,11 @@
  */
 
 import React from 'react';
-import { CheckCircle, Calendar, Clock, RotateCcw } from 'lucide-react';
+import { CheckCircle, Calendar, Clock, RotateCcw, Edit2, Trash2 } from 'lucide-react';
 import { formatDate } from '../utils/helpers';
 import { isToday, isTomorrow, isPast, parseISO } from 'date-fns';
 
-export default function RevisionList({ sessions, onComplete, onReschedule }) {
+export default function RevisionList({ sessions, onComplete, onReschedule, onEdit, onDelete }) {
   if (sessions.length === 0) {
     return (
       <div className="text-center py-12 bg-white rounded-lg border border-dashed border-gray-300">
@@ -76,15 +76,29 @@ export default function RevisionList({ sessions, onComplete, onReschedule }) {
                     </div>
                     <div className="flex items-center gap-2">
                       <button
+                        onClick={() => onEdit(session)}
+                        className="p-1.5 text-indigo-600 flex items-center gap-1 hover:bg-indigo-50 rounded-lg transition-colors text-xs font-semibold"
+                        title="Edit Revision"
+                      >
+                        <Edit2 size={16} />
+                      </button>
+                      <button
+                        onClick={() => onDelete(session.id)}
+                        className="p-1.5 text-red-500 hover:bg-red-50 rounded-lg transition-colors"
+                        title="Delete Revision"
+                      >
+                        <Trash2 size={16} />
+                      </button>
+                      <button
                         onClick={() => onComplete(session.id)}
-                        className="p-2 text-green-600 hover:bg-green-50 rounded-full transition-colors"
+                        className="p-1.5 ml-1 text-green-600 hover:bg-green-50 rounded-full transition-colors"
                         title="Mark as Done"
                       >
                         <CheckCircle size={20} />
                       </button>
                       <button
                         onClick={() => onReschedule(session.id)}
-                        className="text-xs font-medium text-indigo-600 hover:text-indigo-800 px-2 py-1"
+                        className="text-xs font-medium text-gray-500 hover:text-gray-800 px-2 py-1"
                       >
                         Reschedule
                       </button>

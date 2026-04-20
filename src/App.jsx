@@ -18,7 +18,7 @@ import 'react-toastify/dist/ReactToastify.css';
 export default function App() {
   return (
     <StudyProvider>
-      <Router>
+      <Router basename={import.meta.env.BASE_URL}>
         <div className="min-h-screen bg-[#F8FAFC] flex flex-col font-sans text-gray-900">
           <Navbar />
           
@@ -30,6 +30,7 @@ export default function App() {
               <Route path="/revision" element={<Revision />} />
               <Route path="/ai-tools" element={<AITools />} />
               <Route path="/" element={<Navigate to="/dashboard" replace />} />
+              <Route path="*" element={<Navigate to="/dashboard" replace />} />
             </Routes>
           </main>
 
